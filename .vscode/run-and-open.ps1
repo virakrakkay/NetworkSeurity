@@ -66,14 +66,15 @@ foreach ($argument in $composeArgs) {
 }
 
 if ($services.Count -eq 0) {
-    $services.AddRange([string[]]@('admin', 'client', 'api'))
+    $services.AddRange([string[]]@('admin', 'client', 'api', 'fastapi'))
 }
 
 foreach ($service in $services) {
     $url = switch ($service) {
-        'admin' { 'http://localhost:8002' }
-        'client' { 'http://localhost:8081' }
-        'api' { 'http://localhost:8001/docs' }
+        'admin' { 'http://localhost:8001' }
+        'client' { 'http://localhost:8002' }
+        'api' { 'http://localhost:8003/docs' }
+        'fastapi' { 'http://localhost:8004/docs' }
         default { $null }
     }
 
